@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import LanguageSwitcher from "./LanguageSwitcher";
 
-export default function Sidebar() {
+export default function Sidebar({ lang, dictionary }) {
   return (
     <aside className="fixed inset-y-0 left-0 z-30 flex w-[264px] shrink-0 -translate-x-full flex-col border-r border-border bg-sidebar px-5 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:translate-x-0 lg:overflow-y-auto">
       <div className="flex h-[76px] items-center justify-between border-b border-border">
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex items-center gap-2.5"
           aria-label="Letterform home"
         >
@@ -50,14 +51,15 @@ export default function Sidebar() {
             width={16}
             height={16}
           />
-          <span>Compose</span>
+          <span>{dictionary.compose}</span>
           <span className="ml-auto text-primary-foreground/70">⌘ K</span>
         </button>
+        <LanguageSwitcher />
       </div>
 
       <nav aria-label="Mail folders" className="space-y-1">
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex h-10 w-full items-center gap-3 rounded-md bg-accent px-3 text-left text-[13px] font-semibold text-accent-foreground transition-colors"
         >
           <Image
@@ -67,13 +69,13 @@ export default function Sidebar() {
             width={17}
             height={17}
           />
-          <span>Inbox</span>
+          <span>{dictionary.inbox}</span>
           <span className="ml-auto text-[11px] font-normal tabular-nums text-muted-foreground">
             2,481
           </span>
         </Link>
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Image
@@ -83,10 +85,10 @@ export default function Sidebar() {
             width={17}
             height={17}
           />
-          <span>Starred</span>
+          <span>{dictionary.starred}</span>
         </Link>
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Image
@@ -96,10 +98,10 @@ export default function Sidebar() {
             width={17}
             height={17}
           />
-          <span>Snoozed</span>
+          <span>{dictionary.snoozed}</span>
         </Link>
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Image
@@ -109,10 +111,10 @@ export default function Sidebar() {
             width={17}
             height={17}
           />
-          <span>Sent</span>
+          <span>{dictionary.sent}</span>
         </Link>
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Image
@@ -122,13 +124,13 @@ export default function Sidebar() {
             width={17}
             height={17}
           />
-          <span>Drafts</span>
+          <span>{dictionary.drafts}</span>
           <span className="ml-auto text-[11px] font-normal tabular-nums text-muted-foreground">
             3
           </span>
         </Link>
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Image
@@ -138,10 +140,10 @@ export default function Sidebar() {
             width={17}
             height={17}
           />
-          <span>All mail</span>
+          <span>{dictionary.allMail}</span>
         </Link>
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Image
@@ -151,10 +153,10 @@ export default function Sidebar() {
             width={17}
             height={17}
           />
-          <span>Spam</span>
+          <span>{dictionary.spam}</span>
         </Link>
         <Link
-          href="/"
+          href={`/${lang}`}
           className="flex h-10 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <Image
@@ -164,14 +166,14 @@ export default function Sidebar() {
             width={17}
             height={17}
           />
-          <span>Trash</span>
+          <span>{dictionary.trash}</span>
         </Link>
       </nav>
 
       <div className="mt-8">
         <div className="mb-2 flex items-center justify-between px-3">
           <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            Your labels
+            {dictionary.yourLabels}
           </span>
           <button
             type="button"
@@ -189,32 +191,32 @@ export default function Sidebar() {
         </div>
         <div className="space-y-1">
           <Link
-            href="/"
+            href={`/${lang}`}
             className="flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <span className="size-2.5 rounded-[3px] bg-avatar-rose"></span>
-            <span>Personal</span>
+            <span>{dictionary.personal}</span>
           </Link>
           <Link
-            href="/"
+            href={`/${lang}`}
             className="flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <span className="size-2.5 rounded-[3px] bg-avatar-sky"></span>
-            <span>Work</span>
+            <span>{dictionary.work}</span>
           </Link>
           <Link
-            href="/"
+            href={`/${lang}`}
             className="flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <span className="size-2.5 rounded-[3px] bg-avatar-gold"></span>
-            <span>Travel</span>
+            <span>{dictionary.travel}</span>
           </Link>
           <Link
-            href="/"
+            href={`/${lang}`}
             className="flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <span className="size-2.5 rounded-[3px] bg-avatar-mint"></span>
-            <span>Family</span>
+            <span>{dictionary.family}</span>
           </Link>
         </div>
       </div>

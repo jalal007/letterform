@@ -16,8 +16,9 @@ export default function Modal({ children }) {
   }, []);
 
   useEffect(() => {
-    if (!modalRef.current.open && modalRef.current && mounted) {
-      modalRef.current.showModal();
+    const dialog = modalRef.current;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
     }
   }, [mounted]);
 
