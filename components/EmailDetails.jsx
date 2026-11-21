@@ -1,17 +1,27 @@
 import { getDictionary } from "@/app/[lang]/dictionaries";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 export default async function EmailDetails({ id, lang }) {
   const dictionary = await getDictionary(lang);
-  const response = await fetch(`${process.env.BASE_API_URL}/api/emails/${id}`);
-  const email = await response.json();
+
+  const emailData = await import("../data/emails.json");
+  const emails = emailData.default;
+
+  const email = emails.find((item) => String(item.id) === String(id));
+
+  if (!email) {
+    notFound();
+  }
+
   const avatarUrl = `/${email.avatar.split("/").map(encodeURIComponent).join("/")}`;
+
   return (
     <section className="flex min-w-0 flex-1 flex-col">
       <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between border-b border-border bg-card px-4 sm:px-7">
         <div className="flex items-center gap-2">
           <Link
-            href="/"
+            href={`/${lang}`}
             className="inline-flex size-8 items-center justify-center rounded-md hover:bg-muted text-foreground transition-colors"
             aria-label="Back to inbox"
           >
@@ -24,7 +34,7 @@ export default async function EmailDetails({ id, lang }) {
             />
           </Link>
           <Link
-            href="/"
+            href={`/${lang}`}
             className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             Inbox
@@ -115,26 +125,30 @@ export default async function EmailDetails({ id, lang }) {
             {email.body.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
-            <figure className="mt-6 overflow-hidden rounded-md border border-border">
-              <Image
-                src={`/${email.attachment.file}`}
-                alt={email.attachment.name}
-                loading="lazy"
-                width={992}
-                height={672}
-                className="aspect-[3/2] w-full object-cover"
-              />
-              <figcaption className="flex items-center gap-2 bg-muted/60 px-3 py-2 text-[11px] text-muted-foreground">
+            {email.attachment && (
+              <figure className="mt-6 overflow-hidden rounded-md border border-border">
                 <Image
-                  src="/paperclip.svg"
-                  alt=""
-                  className="size-[13px]"
-                  width={13}
-                  height={13}
+                  src={`/${email.attachment.file}`}
+                  alt={email.attachment.name}
+                  loading="lazy"
+                  width={992}
+                  height={672}
+                  className="aspect-[3/2] w-full object-cover"
                 />
-                <span>{email.attachment.name} · JPG</span>
-              </figcaption>
-            </figure>
+                <figcaption className="flex items-center gap-2 bg-muted/60 px-3 py-2 text-[11px] text-muted-foreground">
+                  <Image
+                    src="/paperclip.svg"
+                    alt=""
+                    className="size-[13px]"
+                    width={13}
+                    height={13}
+                  />
+                  <span>
+                    {email.attachment.name} · {email.attachment.type}
+                  </span>
+                </figcaption>
+              </figure>
+            )}
           </div>
 
           <div className="ml-[52px] mt-8 flex items-center gap-3 border-t border-border pt-6">

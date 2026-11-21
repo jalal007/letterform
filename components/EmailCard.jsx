@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-export default function EmailCard({ email }) {
+export default function EmailCard({ email, lang }) {
   const avatarUrl = `/${email.avatar
     .split("/")
     .map(encodeURIComponent)
@@ -9,7 +9,7 @@ export default function EmailCard({ email }) {
   return (
     <>
       <Link
-        href={`emails/${email.id}`}
+        href={`/${lang}/emails/${email.id}`}
         className="group flex min-h-[80px] cursor-pointer items-center gap-3 bg-primary/[0.025] px-4 py-3 outline-none transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 sm:gap-4 sm:px-7"
       >
         {email.starred === true ? (
