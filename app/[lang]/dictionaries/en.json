@@ -1,8 +1,18 @@
 {
-  "views": "Views",
-  "share": "Share",
-  "uploadedOn": "Uploaded On",
-  "save": "Save",
-  "followers": "Followers",
-  "follow": "Follow"
+  "inbox": "Inbox",
+  "starred": "Starred",
+  "snoozed": "Snoozed",
+  "sent": "Sent",
+  "drafts": "Drafts",
+  "allMail": "All Mail",
+  "spam": "Spam",
+  "trash": "Trash",
+  "yourLabels": "Your Labels",
+  "compose": "Compose",
+  "searchYourMail": "Search your mail",
+  "subHeader": "A little room for what matters.",
+  "reply": "Reply",
+  "forward": "Forward",
+  "storage": "Storage",
+  "lastSync": "Last synced just now"
 }

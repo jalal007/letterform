@@ -1,7 +1,6 @@
 import Sidebar from "@/components/Sidebar";
 import "./globals.css";
 import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 
 export const metadata = {
   title: "Letterform",
@@ -16,7 +15,6 @@ export default function RootLayout({ children }) {
           <div className="mx-auto flex min-h-screen max-w-[1600px] border-x border-border bg-card shadow-sm">
             <Sidebar />
             <section id="inbox" className="flex min-w-0 flex-1 flex-col">
-              <Header />
               {children}
               <Footer />
             </section>

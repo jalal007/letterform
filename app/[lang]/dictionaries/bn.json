@@ -1,8 +1,18 @@
 {
-  "views": "ভিউস",
-  "share": "শেয়ার",
-  "uploadedOn": "আপলোড তারিখ",
-  "save": "সংরক্ষণ",
-  "followers": "অনুসারী",
-  "follow": "অনুসরণ করুন"
+  "inbox": "ভিউস",
+  "starred": "শেয়ার",
+  "snoozed": "আপলোড",
+  "sent": "সংরক্ষণ",
+  "drafts": "অনুসারী",
+  "allMail": "অনুসরণ",
+  "spam": "asd",
+  "trash": "df",
+  "yourLabels": "df",
+  "compose": "df",
+  "searchPlaceholder": "df",
+  "subHeader": "df",
+  "reply": "df",
+  "forward": "df",
+  "storage": "df",
+  "lastSync": "df"
 }
