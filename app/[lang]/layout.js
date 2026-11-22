@@ -13,7 +13,7 @@ export default async function LangLayout({ children, modal, params }) {
 
           <section id="inbox" className="flex min-w-0 flex-1 flex-col">
             {children}
-            <Footer />
+            <Footer lang={lang} dictionary={dictionary} />
           </section>
         </div>
       </main>

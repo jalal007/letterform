@@ -37,7 +37,7 @@ export default async function EmailDetails({ id, lang }) {
             href={`/${lang}`}
             className="text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            Inbox
+            {dictionary.inbox}
           </Link>
         </div>
 
@@ -84,7 +84,7 @@ export default async function EmailDetails({ id, lang }) {
         </div>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-12 sm:py-8 lg:px-16">
+      <div className="max-h-[450px] flex-1 overflow-y-auto px-5 py-6 sm:px-12 sm:py-8 lg:px-16">
         <div className="mx-auto max-w-[800px]">
           <h1 className="font-display text-[26px] font-normal leading-snug text-foreground sm:text-[32px]">
             {email.subject}
@@ -150,36 +150,35 @@ export default async function EmailDetails({ id, lang }) {
               </figure>
             )}
           </div>
-
-          <div className="ml-[52px] mt-8 flex items-center gap-3 border-t border-border pt-6">
-            <button
-              type="button"
-              className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground shadow-none transition-colors hover:bg-muted"
-            >
-              <Image
-                src="/arrow-left-right.svg"
-                alt=""
-                className="size-[15px]"
-                width={16}
-                height={16}
-              />
-              <span>Reply</span>
-            </button>
-            <button
-              type="button"
-              className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground shadow-none transition-colors hover:bg-muted"
-            >
-              <Image
-                src="/arrow-right-left.svg"
-                alt=""
-                className="size-[15px]"
-                width={16}
-                height={16}
-              />
-              <span>Forward</span>
-            </button>
-          </div>
         </div>
+      </div>
+      <div className="flex shrink-0 items-center gap-2 border-t border-border px-5 py-4 sm:px-10">
+        <button
+          type="button"
+          className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground shadow-none transition-colors hover:bg-muted"
+        >
+          <Image
+            src="/arrow-left-right.svg"
+            alt=""
+            className="size-[15px]"
+            width={16}
+            height={16}
+          />
+          <span>{dictionary.reply}</span>
+        </button>
+        <button
+          type="button"
+          className="inline-flex h-9 items-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground shadow-none transition-colors hover:bg-muted"
+        >
+          <Image
+            src="/arrow-right-left.svg"
+            alt=""
+            className="size-[15px]"
+            width={16}
+            height={16}
+          />
+          <span>{dictionary.forward}</span>
+        </button>
       </div>
     </section>
   );

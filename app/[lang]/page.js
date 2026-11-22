@@ -1,5 +1,4 @@
 import EmailList from "@/components/EmailList";
-import EmailListHeading from "@/components/EmailListHeading";
 import Header from "@/components/Header";
 import { getDictionary } from "./dictionaries";
 export default async function Home({ params }) {
@@ -11,8 +10,7 @@ export default async function Home({ params }) {
   return (
     <>
       <Header dictionary={dictionary} lang={lang} />
-      <EmailListHeading />
-      <EmailList emails={emails} lang={lang} />
+      <EmailList emails={emails} dictionary={dictionary} lang={lang} />
     </>
   );
 }
