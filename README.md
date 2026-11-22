@@ -90,7 +90,7 @@ letterform/
 ├── data/
 │   └── emails.json
 ├── lib/
-│   └── emailData.js
+│   └── data.js
 ├── public/
 │   └── avatar/
 ├── middleware.js
@@ -223,10 +223,13 @@ http://localhost:3000/api
 
 ### Available Endpoints
 
-GET `/emails` Retrieve all emails
-GET `/emails/{id}` Retrieve a single email by ID
-PATCH `/emails/{id}` Update an email's subject or body
-DELETE `/emails/{id}` Delete an email by ID
+- GET `/emails` Retrieve all emails
+
+- GET `/emails/{id}` Retrieve a single email by ID
+
+- PATCH `/emails/{id}` Update an email's subject or body
+
+- DELETE `/emails/{id}` Delete an email by ID
 
 ---
 
