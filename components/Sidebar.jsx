@@ -39,6 +39,8 @@ export default function Sidebar({ lang, dictionary }) {
         </button>
       </div>
 
+      <LanguageSwitcher />
+
       <div className="pb-5 pt-5">
         <button
           type="button"
@@ -54,7 +56,6 @@ export default function Sidebar({ lang, dictionary }) {
           <span>{dictionary.compose}</span>
           <span className="ml-auto text-primary-foreground/70">⌘ K</span>
         </button>
-        <LanguageSwitcher />
       </div>
 
       <nav aria-label="Mail folders" className="space-y-1">

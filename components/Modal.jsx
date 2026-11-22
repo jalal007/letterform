@@ -33,16 +33,18 @@ export default function Modal({ children }) {
     <dialog
       ref={modalRef}
       onClose={onHide}
-      className="shadow-black shadow-md border border-gray flex flex-col p-2 rounded-md dark:bg-black dark:bg-opacity-95 dark:text-gray-100 m-auto"
+      className="m-auto flex max-h-[92vh] w-[calc(100%-24px)] max-w-[720px] flex-col gap-0 overflow-hidden rounded-lg border border-border bg-card p-0 shadow-lg backdrop:bg-black/80"
     >
-      <button
-        type="button"
-        onClick={onHide}
-        className="flex size-8 items-center justify-center rounded-md transition-colors hover:bg-muted"
-        aria-label="Close modal"
-      >
-        <Image src="/x.svg" alt="" width={20} height={20} />
-      </button>
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={onHide}
+          className="flex size-8 items-center justify-center rounded-md transition-colors hover:bg-muted align-right"
+          aria-label="Close modal"
+        >
+          <Image src="/x.svg" alt="" width={20} height={20} />
+        </button>
+      </div>
       {children}
     </dialog>,
     document.body,

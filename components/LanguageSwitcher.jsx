@@ -20,7 +20,7 @@ const LanguageSwitcher = () => {
   };
 
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2">
+    <label className="inline-flex cursor-pointer items-center gap-2 pt-5">
       <span className="text-xs font-semibold text-muted-foreground">ENG</span>
 
       <span className="relative inline-block h-7 w-12">

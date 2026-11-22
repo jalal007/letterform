@@ -1,5 +1,5 @@
-const notFoundPage = () => {
-  return <h1>Not found page</h1>;
-};
+import NotFound from "@/components/NotFound";
 
-export default notFoundPage;
+export default function LangNotFound({ params }) {
+  return <NotFound lang={params.lang} />;
+}
