@@ -1,7 +1,17 @@
 import { NextResponse } from "next/server";
-import { getAllEmails } from "@/lib/data";
+import { getEmails } from "@/lib/data";
 
 export async function GET() {
-  const data = await getAllEmails();
-  return NextResponse.json(data);
+  try {
+    const emails = await getEmails();
+
+    return NextResponse.json(emails, {
+      status: 200,
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { message: "Failed to fetch emails." },
+      { status: 500 },
+    );
+  }
 }
