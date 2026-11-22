@@ -1,10 +1,7 @@
 # Letterform
 
-> A quieter inbox for the conversations worth keeping.
-
 A modern, multilingual email inbox application built with Next.js,
-featuring a clean interface, email details modal, and RESTful API
-endpoints.
+featuring a clean interface and email details modal.
 
 ---
 
@@ -31,11 +28,6 @@ individual email details.
 It also supports English and Bangla languages, allowing users to switch
 between languages easily.
 
-The main purpose of this project is to demonstrate modern Next.js
-development concepts, including App Router, dynamic routing, Parallel
-Routes, Intercepting Routes, internationalization, and REST API
-development.
-
 ## Key Features
 
 - **Modern Inbox Interface:** Clean and responsive email inbox layout.
@@ -60,26 +52,52 @@ development.
 
 ## Built With
 
+- [Next.js 14](https://nextjs.org/) React framework and App Router
+- [React 18](https://react.dev/) UI development
+- [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) Application logic
+- [Tailwind CSS v4](https://tailwindcss.com/) Styling and responsive layouts
+- [Node.js](https://nodejs.org/) JavaScript runtime
+- [Negotiator](https://www.npmjs.com/package/negotiator) Browser language detection
+- [Intl Locale matching Localematcher](https://www.npmjs.com/package/@formatjs/intl-localematcher)
+
 ---
 
-Technology Purpose
+## Project Structure
 
----
-
-[Next.js 14](https://nextjs.org/) React framework and App Router
-
-[React 18](https://react.dev/) UI development
-
-[JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) Application logic
-
-[Tailwind CSS v4](https://tailwindcss.com/) Styling and responsive layouts
-
-[Node.js](https://nodejs.org/) JavaScript runtime
-
-[Negotiator](https://www.npmjs.com/package/negotiator) Browser language detection
-
-[Intl Locale matching
-Localematcher](https://www.npmjs.com/package/@formatjs/intl-localematcher)
+```text
+letterform/
+├── app/
+│   ├── [lang]/
+│   │   ├── @modal/
+│   │   │   ├── default.js
+│   │   │   └── (.)emails/
+│   │   ├── dictionaries/
+│   │   │   ├── en.json
+│   │   │   └── bn.json
+│   │   ├── emails/
+│   │   │   └── [id]/
+│   │   ├── dictionaries.js
+│   │   ├── layout.js
+│   │   ├── not-found.js
+│   │   └── page.js
+│   ├── api/
+│   │   └── emails/
+│   │       ├── [id]/
+│   │       │   └── route.js
+│   │       └── route.js
+│   ├── globals.css
+│   └── layout.js
+├── components/
+├── data/
+│   └── emails.json
+├── lib/
+│   └── emailData.js
+├── public/
+│   └── avatar/
+├── middleware.js
+├── package.json
+└── README.md
+```
 
 ---
 
@@ -208,138 +226,23 @@ http://localhost:3000/api
 
 ### Available Endpoints
 
-Method Endpoint Description
-
----
-
 GET `/emails` Retrieve all emails
 GET `/emails/{id}` Retrieve a single email by ID
 PATCH `/emails/{id}` Update an email's subject or body
 DELETE `/emails/{id}` Delete an email by ID
 
-### 1. Get All Emails
+---
 
-**Request:**
+## 🌐 Live Demo
 
-```http
-GET /api/emails
-```
+Live URL: https://letterform-jalal007.vercel.app
 
-Returns all available email objects.
+## 📸 Screenshots
 
-**Success Response:** `200 OK`
+![Homepage](./screenshots/homepage.png)
+![Email Details](./screenshots/email-details.png)
 
-### 2. Get Single Email
-
-**Request:**
-
-```http
-GET /api/emails/1
-```
-
-Returns the email matching the specified ID.
-
-**Success Response:** `200 OK`
-
-If the email does not exist:
-
-**Error Response:** `404 Not Found`
-
-### 3. Update Email
-
-**Request:**
-
-```http
-PATCH /api/emails/1
-```
-
-**Request Body:**
-
-```json
-{
-  "subject": "Updated Email Subject",
-  "body": "Updated email body content."
-}
-```
-
-Only the following properties can be updated:
-
-- `subject`
-- `body`
-
-The API returns the complete updated email object.
-
-**Success Response:** `200 OK`
-
-Attempting to update other properties returns:
-
-**Error Response:** `400 Bad Request`
-
-### 4. Delete Email
-
-**Request:**
-
-```http
-DELETE /api/emails/1
-```
-
-Deletes the email matching the specified ID.
-
-**Success Response:** `200 OK`
-
-If the email does not exist:
-
-**Error Response:** `404 Not Found`
-
-### API Error Handling
-
-The API handles common errors, including:
-
-- Email not found (`404`)
-- Invalid request body (`400`)
-- Unsupported update properties (`400`)
-- Server-side errors (`500`)
-
-> **Note:** Email data is stored in a local JSON file. File-based
-> updates are suitable for local development, but persistent database
-> storage is recommended for production deployments.
-
-## Project Structure
-
-```text
-letterform/
-├── app/
-│   ├── [lang]/
-│   │   ├── @modal/
-│   │   │   ├── default.js
-│   │   │   └── (.)emails/
-│   │   ├── dictionaries/
-│   │   │   ├── en.json
-│   │   │   └── bn.json
-│   │   ├── emails/
-│   │   │   └── [id]/
-│   │   ├── dictionaries.js
-│   │   ├── layout.js
-│   │   ├── not-found.js
-│   │   └── page.js
-│   ├── api/
-│   │   └── emails/
-│   │       ├── [id]/
-│   │       │   └── route.js
-│   │       └── route.js
-│   ├── globals.css
-│   └── layout.js
-├── components/
-├── data/
-│   └── emails.json
-├── lib/
-│   └── emailData.js
-├── public/
-│   └── avatar/
-├── middleware.js
-├── package.json
-└── README.md
-```
+---
 
 ## Contributing
 
@@ -374,27 +277,31 @@ To contribute:
 Please keep the code clean, maintain consistent naming conventions, and
 test your changes before submitting a pull request.
 
-## License
+## 📄 License
 
-No license has been specified for this project yet.
-
-If you plan to distribute this project as open source, consider adding
-an appropriate license, such as the MIT License, and include a `LICENSE`
-file in the repository.
-
-## Acknowledgements / Credits
-
-Special thanks to:
-
-- [Next.js Documentation](https://nextjs.org/docs) for framework
-  guidance.
-- [React Documentation](https://react.dev/) for React concepts and
-  best practices.
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs) for
-  styling utilities.
-- [MDN Web Docs](https://developer.mozilla.org/) for JavaScript and
-  web development references.
+This project is developed for learning and portfolio purposes.
 
 ---
 
-**Built with Next.js, React, and Tailwind CSS.**
+## Acknowledgements
+
+Special thanks to the developers and communities behind the technologies used in this project.
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [React Documentation](https://react.dev/learn)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [MDN Web Docs](https://developer.mozilla.org/)
+
+---
+
+## Author
+
+**Jalal Ahamad**
+
+Senior Software Engineer (Frontend)
+
+- GitHub: [@jalal007](https://github.com/jalal007)
+
+---
+
+⭐ If you find CareerHub useful, consider giving this repository a star!
