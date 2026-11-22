@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-export default function Sidebar({ lang, dictionary }) {
+export default async function Sidebar({ lang, dictionary }) {
+  const emailData = await import("../data/emails.json");
+  const emails = emailData.default;
+  const totalEmails = emails.length;
   return (
     <aside className="fixed inset-y-0 left-0 z-30 flex w-[264px] shrink-0 -translate-x-full flex-col border-r border-border bg-sidebar px-5 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:translate-x-0 lg:overflow-y-auto">
       <div className="flex h-[76px] items-center justify-between border-b border-border">
@@ -72,7 +75,7 @@ export default function Sidebar({ lang, dictionary }) {
           />
           <span>{dictionary.inbox}</span>
           <span className="ml-auto text-[11px] font-normal tabular-nums text-muted-foreground">
-            2,481
+            {totalEmails}
           </span>
         </Link>
         <Link
