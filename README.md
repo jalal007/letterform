@@ -9,8 +9,7 @@ featuring a clean interface and email details modal.
 
 ![Next.js](https://img.shields.io/badge/Next.js-14.2.35-black?logo=next.js)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-yellow?logo=javascript)
-![Tailwind
-CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?logo=tailwind-css)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?logo=tailwind-css)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
 ![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey)
 
@@ -58,7 +57,7 @@ between languages easily.
 - [Tailwind CSS v4](https://tailwindcss.com/) Styling and responsive layouts
 - [Node.js](https://nodejs.org/) JavaScript runtime
 - [Negotiator](https://www.npmjs.com/package/negotiator) Browser language detection
-- [Intl Locale matching Localematcher](https://www.npmjs.com/package/@formatjs/intl-localematcher)
+- [Intl LocaleMatcher](https://www.npmjs.com/package/@formatjs/intl-localematcher)
 
 ---
 
@@ -124,8 +123,6 @@ git --version
 ### Installation
 
 **1. Clone the repository**
-
-Replace the repository URL with your GitHub repository URL.
 
 ```bash
 git clone https://github.com/jalal007/letterform.git
@@ -277,7 +274,7 @@ To contribute:
 Please keep the code clean, maintain consistent naming conventions, and
 test your changes before submitting a pull request.
 
-## 📄 License
+## License
 
 This project is developed for learning and portfolio purposes.
 
